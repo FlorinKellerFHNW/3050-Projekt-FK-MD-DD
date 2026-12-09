@@ -9,3 +9,5 @@ export const STANDORT_REIHENFOLGE = [
   'Bahnhofstrasse (Süd)',
   'Lintheschergasse',
 ]
+
+export const API = 'http://localhost:8000/api'

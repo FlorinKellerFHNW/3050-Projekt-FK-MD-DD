@@ -22,11 +22,6 @@ In der mündlichen Prüfung müssen auch Teile erklärt werden, die die KI gesch
 
 ## 3. Qualität und Struktur (Priorität mittel)
 
-### 3.1 Fehlerbehandlung und Nutzer-Feedback
-- **Kritik:** Nur `App.jsx` prüft `res.ok`. In `MainArea.jsx` fehlt das, und es gibt keine Lade- oder Fehlermeldung in der Oberfläche (nur `console.error`).
-- **Warum:** Das Kapitel User-Interface-Design verlangt Rückmeldung an die Nutzenden. Bei gestopptem Backend sieht man leere Diagramme ohne Hinweis.
-- **Vorschlag:** `error`- und `loading`-State, dazu eine kurze Meldung im UI (z. B. MUI `Alert`, `CircularProgress`).
-
 ### 3.2 Datenlücken nicht erkennbar
 - **Kritik:** Die Dropdowns blenden fehlende Monate stillschweigend aus. Der Footer nennt nur den Gesamtzeitraum.
 - **Warum:** Die Projektbeschreibung (Abschnitt 2) verlangt, dass die Lücken in Footer oder Tooltip erkennbar sind.
@@ -37,15 +32,6 @@ In der mündlichen Prüfung müssen auch Teile erklärt werden, die die KI gesch
 - **Warum:** Die Projektbeschreibung sieht vor, dass `App` Auswahl hält und Daten lädt. Die Aufteilung ist uneinheitlich und schwerer zu erklären.
 - **Vorschlag:** Entweder alle Fetches nach `App` verschieben oder die Entscheidung in der README begründen.
 
-### 3.4 Doppelte hartkodierte API-URL
-- **Kritik:** `const API = 'http://localhost:8000/api'` steht in `App.jsx` und `MainArea.jsx`.
-- **Warum:** Doppelter Code, bei einer Port-Änderung muss man zwei Stellen anpassen.
-- **Vorschlag:** Einmal in `konstante.js` definieren und importieren.
-
-### 3.5 CORS nur für zwei feste Ports
-- **Kritik:** `allow_origins` enthält nur `5173` und `5174`.
-- **Warum:** Läuft Vite auf einem anderen Port, schlagen alle Requests still fehl.
-- **Vorschlag:** In der README den erwarteten Port nennen.
 
 ---
 

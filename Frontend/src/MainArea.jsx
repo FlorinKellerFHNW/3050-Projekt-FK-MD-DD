@@ -2,9 +2,7 @@ import { useEffect, useState } from "react";
 import { VegaChart } from "./VegaChart";
 import { MONATE} from "./konstante"
 import { Alert } from "@mui/material";
-
-const API = "http://localhost:8000/api";
- 
+import { API } from "./konstante.js"; 
 
 export const MainArea = ({ jahr = 2024,  monat = 1, ausgewaehlteStandorte = [], setMonat}) => {
     const [specBar, setSpecBar] = useState(null);

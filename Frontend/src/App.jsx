@@ -5,8 +5,7 @@ import { MainArea } from './MainArea'
 import './App.css'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
-
-const API = 'http://localhost:8000/api'
+import { API } from './konstante.js'
 
 const STANDARD_JAHR = 2024
 const STANDARD_MONAT = 1
