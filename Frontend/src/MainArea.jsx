@@ -19,15 +19,20 @@ export const MainArea = ({ jahr = 2024,  monat = 1, ausgewaehlteStandorte = [], 
     }, []);
 
     useEffect(() => {
-        const standorteParam = (ausgewaehlteStandorte ?? [])
-            .map((name) => `&standorte=${encodeURIComponent(name)}`)
-            .join("");
+    if (ausgewaehlteStandorte.length === 0) {
+        setRowsBar([]);
+        return;
+    }
 
-        fetch(`${API}/data/monate?jahr=${jahr}${standorteParam}`)
-            .then((res) => res.json())
-            .then((res) => setRowsBar(res))
-            .catch((err) => console.error("Monate konnten nicht geladen werden:", err));
-    }, [jahr, ausgewaehlteStandorte]);
+    const standorteParam = ausgewaehlteStandorte
+        .map((name) => `&standorte=${encodeURIComponent(name)}`)
+        .join("");
+
+    fetch(`${API}/data/monate?jahr=${jahr}${standorteParam}`)
+        .then((res) => res.json())
+        .then((res) => setRowsBar(res))
+        .catch((err) => console.error("Monate konnten nicht geladen werden:", err));
+}, [jahr, ausgewaehlteStandorte]);
 
 
     useEffect(() => {
@@ -52,8 +57,8 @@ export const MainArea = ({ jahr = 2024,  monat = 1, ausgewaehlteStandorte = [], 
     const gewaehlt = ausgewaehlteStandorte ?? [];
     const rowsLineMarkiert = rowsLine?.map((zeile) => ({
         ...zeile,
-        ausgewaehlt: gewaehlt.length === 0 || gewaehlt.includes(zeile.location_name),
-    }));
+        ausgewaehlt: ausgewaehlteStandorte.includes(zeile.location_name),
+}));
 
     const sichtbareZeilen = rowsLineMarkiert?.filter((zeile) => zeile.ausgewaehlt) ?? [];
     const maxPassanten = Math.max(...sichtbareZeilen.map((zeile) => zeile.passanten));
