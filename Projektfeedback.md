@@ -22,11 +22,6 @@ In der mündlichen Prüfung müssen auch Teile erklärt werden, die die KI gesch
 
 ## 3. Qualität und Struktur (Priorität mittel)
 
-### 3.2 Datenlücken nicht erkennbar
-- **Kritik:** Die Dropdowns blenden fehlende Monate stillschweigend aus. Der Footer nennt nur den Gesamtzeitraum.
-- **Warum:** Die Projektbeschreibung (Abschnitt 2) verlangt, dass die Lücken in Footer oder Tooltip erkennbar sind.
-- **Vorschlag:** Footer-Hinweis: «2021 ab Sept., 2025 bis Juli; fehlende Monate werden nicht angezeigt.»
-
 ### 3.3 Aufgabenverteilung zwischen App und MainArea
 - **Kritik:** `App` lädt `meta`, `MainArea` lädt Specs und Daten selbst.
 - **Warum:** Die Projektbeschreibung sieht vor, dass `App` Auswahl hält und Daten lädt. Die Aufteilung ist uneinheitlich und schwerer zu erklären.
@@ -37,10 +32,8 @@ In der mündlichen Prüfung müssen auch Teile erklärt werden, die die KI gesch
 
 ## 4. Aufräumen (Priorität tief)
 
-- **Footer-Datum:** «Erstellt am: 21. Nov. 2026». Die Aufgabenstellung nennt als Abgabe den 23.12.2025. Datum auf Moodle prüfen und im Footer anpassen.
+
 - **`Backend/__pycache__`:** Sicherstellen, dass es in `.gitignore` steht.
-- **`Frontend/src/index.css`:** Leere Datei, die importiert wird. Entweder füllen oder entfernen.
-- **Zwei `package-lock.json`:** Eine liegt im Projektroot, eine im `Frontend`. Die im Root ist vermutlich überflüssig.
 - **GeoJSON im Frontend statt Backend:** Die Projektbeschreibung nannte beide Varianten. Entscheidung kurz begründen können.
 - **Namen und Sprache:** Mischung aus Deutsch und Englisch (`App`, `MainArea`, `Karte`, `umschalten`). Ist akzeptabel, aber einheitlicher wäre besser.
 - **Einrückung und Format:** In `App.jsx` und `main.py` ist die Einrückung uneinheitlich (z. B. `.then`-Ketten, `color=alt.Color(...)`). Mit Prettier/Black formatieren.

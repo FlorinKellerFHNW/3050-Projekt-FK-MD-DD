@@ -82,7 +82,6 @@ export const MainArea = ({ jahr = 2024,  monat = 1, ausgewaehlteStandorte = [], 
         aktiv: zeile.monat === monat,
     }));
 
-    const gewaehlt = ausgewaehlteStandorte ?? [];
     const rowsLineMarkiert = rowsLine?.map((zeile) => ({
         ...zeile,
         ausgewaehlt: ausgewaehlteStandorte.includes(zeile.location_name),

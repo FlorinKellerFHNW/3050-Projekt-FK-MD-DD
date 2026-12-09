@@ -3,7 +3,7 @@ export function Footer(){
         <footer className="footer">
             <span>Autoren: Florin Keller, Matteo und Dario Da Rin</span>
             <span>Daten: Passantenfrequenzen an der Bahnhofstrasse Zürich, Open Data Stadt Zürich</span>
-            <span>Zuletzt aktualisiert am: 21. Nov. 2026</span>
+            <span>Zuletzt aktualisiert am: 23. Dez. 2026</span>
         </footer>
     )
 }
