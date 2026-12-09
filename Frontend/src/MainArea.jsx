@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { VegaChart } from "./VegaChart";
 import { MONATE} from "./konstante"
+import { Alert } from "@mui/material";
 
 const API = "http://localhost:8000/api";
  
@@ -10,12 +11,19 @@ export const MainArea = ({ jahr = 2024,  monat = 1, ausgewaehlteStandorte = [], 
     const [rowsBar, setRowsBar] = useState(null);
     const [specLine, setSpecLine] = useState(null);
     const [rowsLine, setRowsLine] = useState(null);
+    const [fehler, setFehler] = useState(null);
 
     useEffect(() => {
         fetch(`${API}/spec/bar`)
-            .then((res) => res.json())
+            .then((res) => {
+                if (!res.ok) throw new Error(`Fehler ${res.status}`);
+                return res.json();
+    })
             .then((res) => setSpecBar(res))
-            .catch((err) => console.error("Spec Bar konnte nicht geladen werden", err));
+            .catch((err) => {
+        console.error("Spec Bar konnte nicht geladen werden", err);
+        setFehler("Die Daten konnten nicht vom Server geladen werden.");
+    });
     }, []);
 
     useEffect(() => {
@@ -29,24 +37,46 @@ export const MainArea = ({ jahr = 2024,  monat = 1, ausgewaehlteStandorte = [], 
         .join("");
 
     fetch(`${API}/data/monate?jahr=${jahr}${standorteParam}`)
-        .then((res) => res.json())
-        .then((res) => setRowsBar(res))
-        .catch((err) => console.error("Monate konnten nicht geladen werden:", err));
+        .then((res) => {
+            if (!res.ok) throw new Error(`Fehler ${res.status}`);
+            return res.json();})
+        .then((res) => {
+            setRowsBar(res);
+            setFehler(null);})
+    .catch((err) => {
+        console.error("Monate konnten nicht geladen werden:", err);
+        setFehler("Die Daten konnten nicht vom Server geladen werden.");
+    });
 }, [jahr, ausgewaehlteStandorte]);
 
 
     useEffect(() => {
         fetch(`${API}/spec/line`)
-            .then((res) => res.json())
+            .then((res) => {
+                if (!res.ok) throw new Error(`Fehler ${res.status}`);
+                return res.json();
+            })
             .then((res) => setSpecLine(res))
-            .catch((err) => console.error("Spec Line konnte nicht geladen werden", err));
+            .catch((err) => {
+                console.error("Spec Line konnte nicht geladen werden", err);
+                setFehler("Die Daten konnten nicht vom Server geladen werden.");
+            });
     }, []);
 
     useEffect(() => {
         fetch(`${API}/data/tage?jahr=${jahr}&monat=${monat}`)
-            .then((res) => res.json())
-            .then((res) => setRowsLine(res))
-            .catch((err) => console.error("Tage konnten nicht geladen werden:", err));
+            .then((res) => {
+                if (!res.ok) throw new Error(`Fehler ${res.status}`);
+                return res.json();
+            })
+            .then((res) => {
+                setRowsLine(res);
+                setFehler(null);
+            })
+            .catch((err) => {
+                console.error("Tage konnten nicht geladen werden:", err);
+                setFehler("Die Daten konnten nicht vom Server geladen werden.");
+            });
     }, [jahr, monat]);
 
     const rowsBarMarkiert = rowsBar?.map((zeile) => ({
@@ -66,6 +96,7 @@ export const MainArea = ({ jahr = 2024,  monat = 1, ausgewaehlteStandorte = [], 
 
     return (
         <main className="main-area">
+            {fehler && <Alert severity="error">{fehler}</Alert>}
             <section>
                 <div className="fokusfrage">
                     <h2>Fokusfrage:</h2>
