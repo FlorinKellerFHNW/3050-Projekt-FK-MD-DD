@@ -44,7 +44,7 @@ df = pd.read_csv(
 )
 
 # Zeit umrechnen zur Zeitzone
-df = df[~df["unverified"]]
+df = df[~df["unverified"]] 
 
 lokal = df["timestamp"].dt.tz_convert("Europe/Zurich")
 df["jahr"] = lokal.dt.year
@@ -79,7 +79,7 @@ app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://localhost:5174"],
-    allow_methods=["*"],
+    allow_methods=["GET"],
     allow_headers=["*"],
 )
 
