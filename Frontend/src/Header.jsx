@@ -1,4 +1,4 @@
-// Kopfzeile mit Schul- und Modulangaben, Seitentitel und FHNW-Logo
+// Kopfzeile
 export function Header() {
   return (
     <header className="header">

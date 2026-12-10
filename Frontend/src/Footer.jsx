@@ -1,4 +1,4 @@
-// Fusszeile mit Autoren, Datenquelle und Datum der letzten Aktualisierung
+// Fusszeile
 export function Footer(){
   return(
     <footer className="footer">
