@@ -1,11 +1,18 @@
+/*
+ * Sidebar.jsx –> Filterbereich der Anwendung
+ * Zeigt die Auswahl der Standorte (Checkboxen und Karte), die Auswahl von Jahr und Monat
+ * sowie einen Button zum Zurücksetzen. Der Zustand liegt in App.jsx und kommt über Props hierher.
+ */
 import { MONATE, STANDORT_REIHENFOLGE } from './konstante'
 import { Button, Checkbox, FormControlLabel, Stack } from '@mui/material'
 import Karte from './Karte'
 
+// Sidebar-Komponente: bekommt Zustand und Änderungsfunktionen von App.jsx
 function Sidebar({
   standorte, farben, ausgewaehlteStandorte, umschalten,
   jahr, monat, verfuegbar, aendereJahr, setMonat, zuruecksetzen, resetZaehler,
 }) {
+  // Auswahllisten aus den verfügbaren Daten ableiten und Standorte in feste Reihenfolge bringen
   const jahre = [...new Set(verfuegbar.map((v) => v.jahr))]
   const monate = verfuegbar.filter((v) => v.jahr === jahr).map((v) => v.monat)
   const sortierteStandorte = [...standorte].sort(
@@ -15,6 +22,8 @@ function Sidebar({
   return (
     <aside className="sidebar">
       <section>
+
+        {/* Standorte: eine Checkbox mit Farbkreis pro Standort */}
         <h2>Standorte</h2>
         {sortierteStandorte.map((name) => (
           <div key={name}>
@@ -36,6 +45,7 @@ function Sidebar({
         ))}
       </section>
 
+      {/* Karte: Standorte auch per Klick wählbar, key lädt die Karte beim Zurücksetzen neu */}
       <section>
         <h2>Karte</h2>
         <Karte
@@ -46,6 +56,7 @@ function Sidebar({
         />
       </section>
 
+      {/* Zeitraum: Jahr und Monat wählen, es werden nur Monate angezeigt, für die Daten vorhanden sind */}
       <section>
         <h2>Zeitraum</h2>
         <div className="zeitraum">
@@ -65,6 +76,7 @@ function Sidebar({
         </div>
       </section>
 
+      {/* Button setzt alle Filter auf die Standardwerte zurück */}
       <section>
         <Button
           variant="outlined"

@@ -1,3 +1,8 @@
+"""
+main.py –> Backend der Anwendung (FastAPI)
+Lädt Passantendaten der Bahnhofstrasse aus der CSV-Datei, bereitet sie in Monats- und Tageswerte auf und stellt sie über eine REST-API bereit.
+Liefert die Vega-Lite-Spezifikationen der Diagramm (Altair).
+"""
 import altair as alt
 import pandas as pd
 from fastapi import FastAPI, Query, Response
@@ -28,7 +33,7 @@ STANDORT_FARBEN = {
 }
 
 
-# lädt die Daten mit ausgewählten Spalten
+# CSV-Datei laden, nur benötigte Spalten
 df = pd.read_csv(
     "Gesamtdatensatz.csv",
     parse_dates=["timestamp"],
@@ -43,9 +48,10 @@ df = pd.read_csv(
     ],
 )
 
-# Zeit umrechnen zur Zeitzone
+# Nicht geprüfte Messwerte entfernen
 df = df[~df["unverified"]]
 
+# Zeit in Schweizer Zeitzone umrechnen.
 lokal = df["timestamp"].dt.tz_convert("Europe/Zurich")
 df["jahr"] = lokal.dt.year
 df["monat"] = lokal.dt.month
@@ -53,12 +59,12 @@ df["tag"] = lokal.dt.day
 df["tagestyp"] = lokal.dt.dayofweek.map(lambda i: "Wochenende" if i >= 5 else "Werktag")
 
 
-# Aggregation nach Monatswerten für Balkendiagramm
+# Monatssummen pro Standort für das Balkendiagramm
 monate = df.groupby(["location_name", "jahr", "monat"], as_index=False).agg(
     passanten=("pedestrians_count", "sum")
 )
 
-# Aggregation Tageswerte für Liniendiagramm
+# Tageswerte pro Standort für das Liniendiagramm (Passanten, Temperatur, Erwachsene/Kinder)
 tage = df.groupby(
     ["location_name", "jahr", "monat", "tag", "tagestyp"], as_index=False
 ).agg(
@@ -69,11 +75,11 @@ tage = df.groupby(
     kinder=("child_pedestrians_count", "sum"),
 )
 
-# Anteil Kinder / Erwachsene
+# Anteil Kinder / Erwachsene (%)
 tage["anteil_kinder"] = (tage["kinder"] / tage["passanten"] * 100).round(1)
 tage["anteil_erwachsene"] = (tage["erwachsene"] / tage["passanten"] * 100).round(1)
 
-# FastAPI Gerüst
+# FastAPI-App erstellen, CORS erlaubt Anfragen vom Vite-Frontend
 app = FastAPI()
 
 app.add_middleware(
@@ -84,7 +90,7 @@ app.add_middleware(
 )
 
 
-# Endpoint Meta
+# Endpoint Meta: Standorte, Farben und verfügbare Jahr/Monat-Kombinationen
 @app.get("/api/meta")
 def meta():
     return {
@@ -94,7 +100,7 @@ def meta():
     }
 
 
-# Endpoint Monate
+# Endpoint Monate: Monatssummen eines Jahres, gefiltert nach ausgewählten Standorten
 @app.get("/api/data/monate")
 def data_monate(jahr: int, standorte: list[str] = Query(default=[])):
     auswahl = monate[monate["jahr"] == jahr]
@@ -108,7 +114,7 @@ def data_monate(jahr: int, standorte: list[str] = Query(default=[])):
     return Response(ergebnis.to_json(orient="records"), media_type="application/json")
 
 
-# Endpoint Tage
+# Endpoint Tage: Tageswerte aller Standorte für einen Monat.
 @app.get("/api/data/tage")
 def data_tage(jahr: int, monat: int):
     auswahl = tage[(tage["jahr"] == jahr) & (tage["monat"] == monat)]
@@ -127,7 +133,7 @@ def data_tage(jahr: int, monat: int):
     return Response(auswahl.to_json(orient="records"), media_type="application/json")
 
 
-# Balkendiagramm
+# Spec Balkendiagramm
 @app.get("/api/spec/bar")
 def spec_bar():
     chart = (
@@ -149,7 +155,7 @@ def spec_bar():
     return chart.to_dict()
 
 
-# Liniendiagramm
+# Spec Liniendiagramm
 @app.get("/api/spec/line")
 def spec_line():
     farben = alt.Scale(
