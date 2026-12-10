@@ -44,7 +44,7 @@ df = pd.read_csv(
 )
 
 # Zeit umrechnen zur Zeitzone
-df = df[~df["unverified"]] 
+df = df[~df["unverified"]]
 
 lokal = df["timestamp"].dt.tz_convert("Europe/Zurich")
 df["jahr"] = lokal.dt.year
@@ -181,10 +181,12 @@ def spec_line():
                 "tag:Q",
                 title="Tag",
                 scale=alt.Scale(nice=False),
-                axis=alt.Axis(tickCount=31, format="d", grid=False),),
+                axis=alt.Axis(tickCount=31, format="d", grid=False),
+            ),
             y=alt.Y("passanten:Q", title="Passanten"),
-            color=alt.Color("location_name:N",
-             scale=standort_skala, title="Standort"),
+            color=alt.Color(
+                "location_name:N", scale=standort_skala, title="Standort"
+            ),
             opacity=alt.condition("datum.ausgewaehlt", alt.value(1), alt.value(0.15)),
 
             tooltip=[

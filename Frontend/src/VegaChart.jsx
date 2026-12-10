@@ -20,7 +20,7 @@ export const VegaChart = ({ spec, data, name, onClick}) => {
       datasets: { ...spec.datasets, [name]: latest.current ?? [] },
     };
 
-      embed(container.current, startSpec, { actions: false })
+    embed(container.current, startSpec, { actions: false })
       .then((res) => {
         result = res;
         view.current = res.view;

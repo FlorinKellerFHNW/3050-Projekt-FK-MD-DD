@@ -22,18 +22,18 @@ export function App() {
 
   useEffect(() => {
     fetch(`${API}/meta`)
-    .then((res) =>{
-      if (!res.ok) throw new Error(`Fehler ${res.status}`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`Fehler ${res.status}`)
         return res.json()
-    })
-  .then((daten) => {
-    setStandorte(daten.standorte)
-    setAusgewaehlteStandorte(daten.standorte)
-    setFarben(daten.farben)
-    setVerfuegbar(daten.verfuegbar)
-  })
-  .catch((err) => console.error(`Meta konnte nicht geladen werden:`, err))
-}, [])
+      })
+      .then((daten) => {
+        setStandorte(daten.standorte)
+        setAusgewaehlteStandorte(daten.standorte)
+        setFarben(daten.farben)
+        setVerfuegbar(daten.verfuegbar)
+      })
+      .catch((err) => console.error(`Meta konnte nicht geladen werden:`, err))
+  }, [])
 
 
   // Standort an- oder abwählen (für Checkboxen und Karte). Das alte Array wird nie verändert.
@@ -46,17 +46,17 @@ export function App() {
   }
 
   const aendereJahr = (neuesJahr) => {
-  setJahr(neuesJahr)
-  const monate = verfuegbar.filter((v) => v.jahr === neuesJahr).map((v) => v.monat)
-  if (!monate.includes(monat)) setMonat(monate[0])
-}
+    setJahr(neuesJahr)
+    const monate = verfuegbar.filter((v) => v.jahr === neuesJahr).map((v) => v.monat)
+    if (!monate.includes(monat)) setMonat(monate[0])
+  }
 
-const zuruecksetzen = () => {
-  setAusgewaehlteStandorte(standorte)
-  setJahr(STANDARD_JAHR)
-  setMonat(STANDARD_MONAT)
-  setResetZaehler(resetZaehler + 1)
-}
+  const zuruecksetzen = () => {
+    setAusgewaehlteStandorte(standorte)
+    setJahr(STANDARD_JAHR)
+    setMonat(STANDARD_MONAT)
+    setResetZaehler(resetZaehler + 1)
+  }
 
   return (
     <div className="app">
@@ -74,7 +74,7 @@ const zuruecksetzen = () => {
         zuruecksetzen={zuruecksetzen}
         resetZaehler={resetZaehler}
       />
-      <MainArea 
+      <MainArea
         jahr={jahr}
         monat={monat}
         setMonat={setMonat}

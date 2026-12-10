@@ -7,35 +7,9 @@ Legende: **Priorität** hoch = Minimalanforderung nicht erfüllt, mittel = Quali
 ---
 ## 2. Code, der im Modul nicht behandelt wurde (Priorität mittel, Prüfungsrisiko)
 
-In der mündlichen Prüfung müssen auch Teile erklärt werden, die die KI geschrieben hat. Die folgenden Konstrukte kommen in Folien und Übungen nicht oder nur ansatzweise vor.
-
-| Stelle | Konstrukt | Warum kritisch | Vorschlag |
-|---|---|---|---|
-| `VegaChart.jsx` | `onClickRef` und `latest.current = data` | `useRef` wird in der Lektion-9-Vorlage gezeigt, das Muster mit dem Click-Handler-Ref nicht. | Muster im Kommentar erklären oder Handler als Prop direkt nutzen. |
-| `VegaChart.jsx` | `view.addEventListener("click", …)` | Klick-Events in Vega sind nicht Stoff. | Kurz dokumentieren, wie Vega-Events funktionieren. |
-| `main.py` | `alt.condition("datum.aktiv", …)` und `datum.ausgewaehlt` | Vega-Expressions gehen über das Altair-Tutorial hinaus. | In der README oder im Code kommentieren. |
-| `main.py` | `transform_calculate`, `transform_aggregate`, `.resolve_scale(color="independent")` | Fortgeschrittene Altair-Funktionen für den Wochenend-Hintergrund. | Entweder vereinfachen oder gemeinsam durchgehen. |
-| `main.py` | `Response(df.to_json(...), media_type=…)`, `Query(default=[])` | Normale FastAPI-Rückgabe ist Stoff, diese Varianten nicht. | Begründen können (Mehrfachparameter, NaN-Handling). |
-| `App.jsx` | `aendereJahr` korrigiert den Monat automatisch | Abgeleiteter Zustand ist nicht behandelt und eine mögliche Fehlerquelle. | Logik kommentieren. |
-
----
-
-## 3. Qualität und Struktur (Priorität mittel)
-
-### 3.3 Aufgabenverteilung zwischen App und MainArea
-- **Kritik:** `App` lädt `meta`, `MainArea` lädt Specs und Daten selbst.
-- **Warum:** Die Projektbeschreibung sieht vor, dass `App` Auswahl hält und Daten lädt. Die Aufteilung ist uneinheitlich und schwerer zu erklären.
-- **Vorschlag:** Entweder alle Fetches nach `App` verschieben oder die Entscheidung in der README begründen.
-
-
----
 
 ## 4. Aufräumen (Priorität tief)
 
-
-- **`Backend/__pycache__`:** Sicherstellen, dass es in `.gitignore` steht.
-- **GeoJSON im Frontend statt Backend:** Die Projektbeschreibung nannte beide Varianten. Entscheidung kurz begründen können.
-- **Namen und Sprache:** Mischung aus Deutsch und Englisch (`App`, `MainArea`, `Karte`, `umschalten`). Ist akzeptabel, aber einheitlicher wäre besser.
 - **Einrückung und Format:** In `App.jsx` und `main.py` ist die Einrückung uneinheitlich (z. B. `.then`-Ketten, `color=alt.Color(...)`). Mit Prettier/Black formatieren.
 
 ---
