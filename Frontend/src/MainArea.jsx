@@ -92,10 +92,12 @@ export const MainArea = ({ jahr = 2024, monat = 1, ausgewaehlteStandorte = [], s
   const sichtbareZeilen = rowsLineMarkiert?.filter((zeile) => zeile.ausgewaehlt) ?? [];
   const maxPassanten = Math.max(...sichtbareZeilen.map((zeile) => zeile.passanten));
   const spitze = sichtbareZeilen.find((zeile) => zeile.passanten === maxPassanten);
+  const keineAuswahl = ausgewaehlteStandorte.length === 0;
 
   return (
     <main className="main-area">
       {fehler && <Alert severity="error">{fehler}</Alert>}
+      {keineAuswahl && <Alert severity="info">Bitte mindestens einen Standort auswählen.</Alert>}
       <section>
         <div className="fokusfrage">
           <h2>Fokusfrage:</h2>
