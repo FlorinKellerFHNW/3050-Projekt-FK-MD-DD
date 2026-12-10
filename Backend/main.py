@@ -134,7 +134,8 @@ def spec_bar():
         alt.Chart(alt.NamedData(name="monate"))
         .mark_bar(cursor="pointer")
         .encode(
-            x=alt.X("monat_name:O", sort=MONATE, title="Monat"),
+            x=alt.X("monat_name:O", sort=MONATE, title="Monat",
+            axis=alt.Axis(labelAngle=0)),
             y=alt.Y("passanten:Q", title="Passanten"),
             color=alt.condition("datum.aktiv", alt.value("#1f3a6b"), alt.value("#a9b8d0")),
 
