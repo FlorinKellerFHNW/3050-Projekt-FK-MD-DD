@@ -1,12 +1,9 @@
-/*
- * VegaChart.jsx –> wiederverwendbare Diagramm-Komponente
- * Zeichnet ein Vega-Lite-Diagramm aus einer Spezifikation und einem Datensatz.
- */
+// wiederverwendbare Diagramm-Komponente
 import { useEffect, useRef } from "react";
 import embed from "vega-embed";
 
 export const VegaChart = ({ spec, data, name, onClick}) => {
-  // Refs: Container, Vega-View sowie aktuelle Daten und Klick-Funktion, ohne neu zu rendern
+  // Container-Referenz für vega-embed 
   const container = useRef(null);
   const view = useRef(null);
   const latest = useRef(data);
@@ -15,7 +12,7 @@ export const VegaChart = ({ spec, data, name, onClick}) => {
   const onClickRef = useRef(onClick);
   onClickRef.current = onClick;
 
-  // Diagramm mit den aktuellen Daten aufbauen und Klick-Handler registrieren, beim Abbauen aufräumen
+  // Diagramm mit Daten 
   useEffect(() => {
     if (!spec) return;
 
@@ -38,14 +35,14 @@ export const VegaChart = ({ spec, data, name, onClick}) => {
         });
       });
 
-    // Diagramm entfernen, wenn sich die Spec ändert oder die Komponente verschwindet
+    // Diagramm entfernen
     return () => {
       result?.finalize();
       view.current = null;
     };
   }, [spec, name]);
 
-  // Bei neuen Daten nur den Datensatz im bestehenden Diagramm austauschen statt alles neu zu zeichnen
+  // Diagramm aktualisieren
   useEffect(() => {
     if (view.current && data) {
       view.current
@@ -54,6 +51,5 @@ export const VegaChart = ({ spec, data, name, onClick}) => {
     }
   }, [data, name]);
 
-  // Container, in den vega-embed das Diagramm zeichnet
   return <div ref={container} style={{ width: "100%" }} />;
 };

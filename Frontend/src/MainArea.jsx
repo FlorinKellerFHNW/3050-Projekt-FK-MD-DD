@@ -1,14 +1,11 @@
-/*
- * MainArea.jsx –> Hauptbereich mit den Diagrammen
- * Lädt die Vega-Lite-Spezifikationen und die passenden Daten vom Backend und zeigt
- */
+// Hauptbereich mit  Diagrammen
 import { useEffect, useState } from "react";
 import { VegaChart } from "./VegaChart";
 import { MONATE } from "./konstante"
 import { Alert } from "@mui/material";
 import { API } from "./konstante.js";
 
-// MainArea-Komponente: bekommt Jahr, Monat, Standortauswahl und setMonat von App.jsx
+// Parameter übergeben
 export const MainArea = ({ jahr = 2024, monat = 1, ausgewaehlteStandorte = [], setMonat }) => {
   const [specBar, setSpecBar] = useState(null);
   const [rowsBar, setRowsBar] = useState(null);
@@ -16,7 +13,7 @@ export const MainArea = ({ jahr = 2024, monat = 1, ausgewaehlteStandorte = [], s
   const [rowsLine, setRowsLine] = useState(null);
   const [fehler, setFehler] = useState(null);
 
-  // Spezifikation des Balkendiagramms einmalig beim Start laden
+  // Spec Balkendiagramm laden
   useEffect(() => {
     fetch(`${API}/spec/bar`)
       .then((res) => {
@@ -30,7 +27,7 @@ export const MainArea = ({ jahr = 2024, monat = 1, ausgewaehlteStandorte = [], s
       });
   }, []);
 
-  // Monatsdaten der ausgewählten Standorte laden, sobald sich Jahr oder Auswahl ändern
+  // Monatsdaten laden
   useEffect(() => {
     if (ausgewaehlteStandorte.length === 0) {
       setRowsBar([]);
@@ -56,7 +53,7 @@ export const MainArea = ({ jahr = 2024, monat = 1, ausgewaehlteStandorte = [], s
       });
   }, [jahr, ausgewaehlteStandorte]);
 
-// Spezifikation des Liniendiagramms einmalig beim Start laden
+// Spec und Daten Liniendiagramm laden
   useEffect(() => {
     fetch(`${API}/spec/line`)
       .then((res) => {
@@ -70,7 +67,7 @@ export const MainArea = ({ jahr = 2024, monat = 1, ausgewaehlteStandorte = [], s
       });
   }, []);
 
-  // Tagesdaten laden, sobald sich Jahr oder Monat ändern
+  // Tagesdaten laden
   useEffect(() => {
     fetch(`${API}/data/tage?jahr=${jahr}&monat=${monat}`)
       .then((res) => {
@@ -87,7 +84,7 @@ export const MainArea = ({ jahr = 2024, monat = 1, ausgewaehlteStandorte = [], s
       });
   }, [jahr, monat]);
 
-  // Daten markieren: gewählter Monat im Balkendiagramm, gewählte Standorte im Liniendiagramm
+  // Elemente makieren
   const rowsBarMarkiert = rowsBar?.map((zeile) => ({
     ...zeile,
     aktiv: zeile.monat === monat,
@@ -98,7 +95,7 @@ export const MainArea = ({ jahr = 2024, monat = 1, ausgewaehlteStandorte = [], s
     ausgewaehlt: ausgewaehlteStandorte.includes(zeile.location_name),
   }));
 
-  // Tag und Standort mit den meisten Passanten unter den gewählten Standorten bestimmen
+  // Spitze im Liniendiagramm bestimmen 
   const sichtbareZeilen = rowsLineMarkiert?.filter((zeile) => zeile.ausgewaehlt) ?? [];
   const maxPassanten = Math.max(...sichtbareZeilen.map((zeile) => zeile.passanten));
   const spitze = sichtbareZeilen.find((zeile) => zeile.passanten === maxPassanten);
@@ -106,23 +103,24 @@ export const MainArea = ({ jahr = 2024, monat = 1, ausgewaehlteStandorte = [], s
 
   return (
     <main className="main-area">
-      {/* Fehlermeldung oder Hinweis, wenn kein Standort ausgewählt ist */}
+      {/* Fehlermeldung */}
       {fehler && <Alert severity="error">{fehler}</Alert>}
       {keineAuswahl && <Alert severity="info">Bitte mindestens einen Standort auswählen.</Alert>}
       
-      {/* Fokusfrage und Balkendiagramm, Klick auf einen Balken wählt den Monat */}
+      {/* Fokusfrage */}
       <section>
         <div className="fokusfrage">
           <h2>Fokusfrage:</h2>
           <h3>An welchem Tag und Standort pro Monat ist das Personenaufkommen am höchsten?</h3>
         </div>
+        {/* Balkendiagramm */}
         <h2>Anzahl Passanten pro Monat im Jahr {jahr}</h2>
         {specBar && rowsBar && (
           <VegaChart spec={specBar} data={rowsBarMarkiert} name="monate" onClick={(zeile) => setMonat?.(zeile.monat)} />
         )}
       </section>
 
-      {/* Liniendiagramm der Tageswerte mit Antwort auf die Fokusfrage */}
+      {/* Liniendiagramm */}
       <section>
         <h2>Anzahl Passanten pro Tag im {MONATE[monat - 1]} {jahr}</h2>
         {specLine && rowsLine && (

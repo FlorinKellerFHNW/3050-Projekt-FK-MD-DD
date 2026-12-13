@@ -1,4 +1,4 @@
-// App.jsx – Hauptkomponente der Anwendung
+// Hauptkomponente der Anwendung
 import { useEffect, useState } from 'react'
 import Sidebar from './Sidebar'
 import { MainArea } from './MainArea'
